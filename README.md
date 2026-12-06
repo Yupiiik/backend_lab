@@ -29,6 +29,7 @@
 | **1** | Настройка среды разработки и первый HTTP-сервер  | ✅ Выполнено | [`Laba1`](./Laba1/)    |
 | **2** | HTTP-методы: CRUD API                            | ✅ Выполнено | [`Laba2`](./Laba2/)    |
 | **3** | Маршрутизация, параметры пути и query-параметры  | ✅ Выполнено | [`Laba3`](./Laba3/) |
+| **4** | Основы SQL. Работа с SQLite                    | ✅ Выполнено | [`Laba4`](./Laba4/) |
 
 > 💡 По мере выполнения новых лабораторных работ таблица будет дополняться.
 
@@ -60,20 +61,37 @@ Vvedenie_v_backend/
 │   ├── 📄 README.md
 │   └── 🖼️ screenshots/
 │
-└── 📂 Laba3/
-    ├── 📄 app.py
-    ├── 📄 requirements.txt
-    ├── 📄 Laba3_Postman.json
+├── 📂 Laba3/
+│   ├── 📄 app.py
+│   ├── 📄 requirements.txt
+│   ├── 📄 Laba3_Postman.json
+│   ├── 📄 README.md
+│   └── 🖼️ screenshots/
+│       ├── 01_server_start.png
+│       ├── 02_get_all_movies.png
+│       ├── 03_get_movie_by_id.png
+│       ├── 04_search_and_filter.png
+│       ├── 05_sorting_and_pagination.png
+│       ├── 06_nested_routes.png
+│       ├── 07_statistics.png
+│       └── 08_error_handling.png
+│
+└── 📂 Laba4/
+    ├── 📄 .gitignore
+    ├── 📄 db.py
+    ├── 📄 init_db.sql
+    ├── 📄 lab4.db
     ├── 📄 README.md
+    ├── 📄 run_output.txt
     └── 🖼️ screenshots/
-        ├── 01_server_start.png
-        ├── 02_get_all_movies.png
-        ├── 03_get_movie_by_id.png
-        ├── 04_search_and_filter.png
-        ├── 05_sorting_and_pagination.png
-        ├── 06_nested_routes.png
-        ├── 07_statistics.png
-        └── 08_error_handling.png
+        ├── 01_tables_and_data.png
+        ├── 02_crud.png
+        ├── 03_sorting_pagination.png
+        ├── 04_filtering.png
+        ├── 05_aggregates_group_by.png
+        ├── 06_joins_having_subquery.png
+        ├── 07_transactions.png
+        └── 08_indexes.png
 ```
 
 Структура построена по принципу **«одна лабораторная — одна директория»**, поэтому материалы разных работ не смешиваются.
@@ -169,6 +187,40 @@ Vvedenie_v_backend/
 
 ---
 
+## 🗄️ Лабораторная работа №4 — Основы SQL. Работа с SQLite
+
+📂 [`Laba4`](./Laba4/)
+
+В четвёртой лабораторной работе изучается язык SQL и выполняется работа с реляционной базой данных **SQLite**. Для предметной области варианта 5 используются две связанные таблицы: фильмы (`movies`) и режиссёры (`directors`).
+
+**Вариант:** 5 — фильмы (`movies`) и режиссёры (`directors`)  
+**Уровень:** продвинутый
+
+### В рамках работы рассматриваются
+
+* создание таблиц и заполнение базы начальными данными с помощью `CREATE TABLE` и `INSERT`;
+* организация связи один-ко-многим с использованием первичного и внешнего ключей (`PRIMARY KEY`, `FOREIGN KEY`);
+* CRUD-операции: добавление, чтение, изменение и удаление записей;
+* сортировка и пагинация с помощью `ORDER BY`, `LIMIT` и `OFFSET`;
+* поиск и фильтрация данных с использованием `LIKE`, `BETWEEN` и `IN`;
+* агрегатные функции `COUNT`, `AVG`, `MIN`, `MAX` и `SUM`;
+* группировка записей с помощью `GROUP BY` и фильтрация групп через `HAVING`;
+* объединение таблиц с использованием `INNER JOIN` и `LEFT JOIN`;
+* применение подзапросов, транзакций `BEGIN`, `COMMIT`, `ROLLBACK` и индексов;
+* подключение к SQLite из Python с помощью стандартного модуля `sqlite3`.
+
+Для инициализации структуры и данных используется SQL-файл:
+
+📄 [`init_db.sql`](./Laba4/init_db.sql)
+
+База данных проекта:
+
+📄 [`lab4.db`](./Laba4/lab4.db)
+
+➡️ **[Перейти к лабораторной работе №4](./Laba4/README.md)**
+
+---
+
 ## 🛠️ Используемые технологии
 
 ### Backend
@@ -178,6 +230,8 @@ Vvedenie_v_backend/
 * 🚂 **Express**
 * 🐍 **Python**
 * 🌶️ **Flask**
+* 🗃️ **SQLite**
+* 🐍 **Python `sqlite3`**
 
 ### Web
 
@@ -190,6 +244,7 @@ Vvedenie_v_backend/
 
 * 📝 **Visual Studio Code**
 * 🧪 **Postman**
+* 🗄️ **DB Browser for SQLite**
 * ⚡ **cURL**
 * 🔧 **npm**, **Nodemon**, **pip**, **venv**
 * 🐙 **Git**, **GitHub**
@@ -220,6 +275,15 @@ python app.py
 
 После запуска сервер ЛР3 доступен по адресу `http://127.0.0.1:3000`. Для его проверки импортируйте `Laba3/Laba3_Postman.json` в Postman. Подробные инструкции приведены в README соответствующей лабораторной работы.
 
+**Лабораторная работа №4 (Python + SQLite):**
+
+```powershell
+cd Laba4
+python db.py
+```
+
+Скрипт использует стандартный модуль `sqlite3`, поэтому устанавливать дополнительные Python-библиотеки не требуется. Для просмотра базы данных и ручного выполнения SQL-запросов откройте файл `Laba4/lab4.db` в **DB Browser for SQLite**. Подробные инструкции приведены в `Laba4/README.md`.
+
 ---
 
 ## 📚 Навигация
@@ -227,6 +291,7 @@ python app.py
 * 📘 [Лабораторная работа №1 — Первый HTTP-сервер](./Laba1/README.md)
 * 📗 [Лабораторная работа №2 — CRUD API](./Laba2/README.md)
 * 📙 [Лабораторная работа №3 — Маршрутизация и параметры URL](./Laba3/README.md)
+* 📕 [Лабораторная работа №4 — Основы SQL и SQLite](./Laba4/README.md)
 
 ---
 

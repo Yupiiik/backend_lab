@@ -1,0 +1,11 @@
+Пример запуска: python db.py
+
+База данных готова: lab4.db
+
+--- Все фильмы с режиссёрами (INNER JOIN) ---
+id | title | year | name
+1 | Inception | 2010 | Christopher Nolan
+2 | Interstellar | 2014 | Christopher Nolan
+3 | The Dark Knight | 2008 | Christopher Nolan
+...
+Работа завершена.
